@@ -3,6 +3,7 @@ package com.kuba.tsdb.api;
 import com.kuba.tsdb.model.QueryResponse;
 import com.kuba.tsdb.model.Series;
 import com.kuba.tsdb.model.TimeRange;
+import com.kuba.tsdb.model.DataPoint;
 import com.kuba.tsdb.service.TimeSeriesDBService;
 import com.kuba.tsdb.service.TimeSeriesDBServiceImpl;
 import com.kuba.tsdb.config.TSDBConfig;
@@ -14,6 +15,7 @@ import jakarta.ws.rs.core.Response;
 import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
+import java.util.ArrayList;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -106,7 +108,8 @@ public class QueryResource {
                 // Mock a SQL-like query response
                 mockSeries.add(new Series(1L, "mock_metric", Map.of("env", "test"), new DataPoint[0]));
             }
-            QueryResponse response = new QueryResponse("ok", mockSeries, start != null ? start : 0, end != null ? end : System.currentTimeMillis(), query, language);
+            long currentTime = System.currentTimeMillis();
+            QueryResponse response = new QueryResponse("ok", mockSeries, currentTime - 3600000, currentTime, query, language);
             
             logger.info("Executed {} query: {}", language, query);
             

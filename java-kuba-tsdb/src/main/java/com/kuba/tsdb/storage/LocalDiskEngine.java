@@ -51,8 +51,8 @@ public class LocalDiskEngine implements StorageEngine {
                     .make();
             
             // Create maps for series data and index
-            this.seriesData = db.hashMap("series_data").createOrOpen();
-            this.seriesIndex = db.hashMap("series_index").createOrOpen();
+            this.seriesData = (HTreeMap<Long, List<DataPoint>>) db.hashMap("series_data").createOrOpen();
+            this.seriesIndex = (HTreeMap<String, Long>) db.hashMap("series_index").createOrOpen();
             
             logger.info("Local disk engine initialized with data directory: {}", dataDir);
         } catch (Exception e) {
@@ -151,7 +151,7 @@ public class LocalDiskEngine implements StorageEngine {
         try {
             // Basic integrity check: count series and check if DB is accessible
             int seriesCount = (int) seriesData.sizeLong();
-            long totalPoints = seriesData.valueIterator().asIterator()
+            long totalPoints = seriesData.values().stream()
                     .mapToLong(List::size)
                     .sum();
             

@@ -1,44 +1,37 @@
 ```
-# Java/Maven build artifacts
+# Java/Maven specific
 target/
 *.class
 *.jar
 *.war
 *.ear
+*.zip
+*.tar
+*.tar.gz
 
-# IDE files
+# Dependencies
+.m2/
+.gradle/
+node_modules/
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+
+# Editors
+.vscode/
 .idea/
 *.iml
-*.ipr
 *.iws
-.vscode/
+*.ipr
 
-# Logs
-*.log
+# System files
+.DS_Store
+Thumbs.db
 
 # Environment
 .env
 .env.local
 *.env.*
-
-# Temporary files
-*.tmp
-*.swp
-*~
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Test coverage
-coverage/
-htmlcov/
-*.coverage
-
-# MyPy cache (if Python components exist)
-.mypy_cache/
-.pytest_cache/
-
-# Gradle (if Gradle components exist)
-.gradle/
 ```

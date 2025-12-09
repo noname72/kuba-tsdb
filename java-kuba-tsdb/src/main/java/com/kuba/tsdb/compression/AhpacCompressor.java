@@ -255,35 +255,4 @@ public class AhpacCompressor {
         long longBits = readLong(buffer, offset);
         return Double.longBitsToDouble(longBits);
     }
-    private void writeLong(byte[] buffer, int offset, long value) {
-        buffer[offset] = (byte) (value >>> 56);
-        buffer[offset + 1] = (byte) (value >>> 48);
-        buffer[offset + 2] = (byte) (value >>> 40);
-        buffer[offset + 3] = (byte) (value >>> 32);
-        buffer[offset + 4] = (byte) (value >>> 24);
-        buffer[offset + 5] = (byte) (value >>> 16);
-        buffer[offset + 6] = (byte) (value >>> 8);
-        buffer[offset + 7] = (byte) value;
-    }
-    
-    private long readLong(byte[] buffer, int offset) {
-        return ((buffer[offset] & 0xFFL) << 56) |
-               ((buffer[offset + 1] & 0xFFL) << 48) |
-               ((buffer[offset + 2] & 0xFFL) << 40) |
-               ((buffer[offset + 3] & 0xFFL) << 32) |
-               ((buffer[offset + 4] & 0xFFL) << 24) |
-               ((buffer[offset + 5] & 0xFFL) << 16) |
-               ((buffer[offset + 6] & 0xFFL) << 8) |
-               (buffer[offset + 7] & 0xFFL);
-    }
-    
-    private void writeDouble(byte[] buffer, int offset, double value) {
-        long longBits = Double.doubleToRawLongBits(value);
-        writeLong(buffer, offset, longBits);
-    }
-    
-    private double readDouble(byte[] buffer, int offset) {
-        long longBits = readLong(buffer, offset);
-        return Double.longBitsToDouble(longBits);
-    }
 }
